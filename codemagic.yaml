@@ -11,10 +11,9 @@ workflows:
         VITE_API_URL: "https://api.tryliner.fun"
         VITE_COVERS_PROXY_URL: "https://covers.tryliner.fun"
     scripts:
-      - name: Enable pnpm and install dependencies
+      - name: Install pnpm and project dependencies
         script: |
-          corepack enable
-          corepack prepare pnpm@10 --activate
+          npm install -g pnpm@10
           pnpm install --frozen-lockfile || pnpm install
       - name: Build web bundle and sync Capacitor iOS
         script: |
