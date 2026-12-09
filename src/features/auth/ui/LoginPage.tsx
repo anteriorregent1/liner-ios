@@ -268,18 +268,18 @@ export default function LoginPage() {
   return (
     <main
       className={cn(
-        "relative flex h-full w-full overflow-hidden bg-bg-canvas dark:bg-[#050506]",
+        "relative flex min-h-dvh w-full overflow-x-hidden overflow-y-auto bg-bg-canvas dark:bg-[#050506]",
         isEdgeToEdge
           ? "rounded-none border-0"
           : "rounded-item border border-black/[0.06] dark:border-white/[0.06]",
       )}
     >
-      <WindowControls variant="glass" isFullscreen />
+      <div className="hidden md:block"><WindowControls variant="glass" isFullscreen /></div>
 
-      <section className="relative z-10 grid h-full w-full grid-cols-1 md:grid-cols-[1.05fr_1fr]">
+      <section className="relative z-10 grid min-h-dvh w-full grid-cols-1 md:grid-cols-[1.05fr_1fr]">
         <LoginBrandPanel />
 
-        <div className="flex h-full w-full flex-col justify-between overflow-y-auto px-[28px] py-[28px]">
+        <div className="flex min-h-dvh w-full flex-col justify-between px-5 py-6 sm:px-[28px] sm:py-[28px]">
           <div className="mx-auto my-auto flex w-full max-w-[360px] flex-col py-4">
             <div className="mb-[20px]">
               <h1 className="m-0 text-[24px] font-[650] leading-[1.15] tracking-[-0.03em] text-text-primary">
