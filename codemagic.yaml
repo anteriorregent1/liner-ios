@@ -1,0 +1,36 @@
+workflows:
+  ios-unsigned:
+    name: Build Unsigned iOS IPA
+    instance_type: mac_mini_m2
+    environment:
+      node: 22.11.0
+    scripts:
+      - name: Install pnpm and dependencies
+        script: |
+          npm install -g pnpm@10
+          pnpm install
+      - name: Build web frontend and sync Capacitor
+        script: |
+          pnpm build
+          npx cap sync ios
+      - name: Build Unsigned IPA
+        script: |
+          if [ -d "ios/App/App.xcworkspace" ]; then
+            TARGET_FLAG="-workspace ios/App/App.xcworkspace"
+          else
+            TARGET_FLAG="-project ios/App/App.xcodeproj"
+          fi
+          xcodebuild $TARGET_FLAG \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r Liner-iOS.ipa Payload
+    artifacts:
+      - Liner-iOS.ipa
