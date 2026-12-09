@@ -4,15 +4,19 @@ workflows:
     max_build_duration: 30
     instance_type: mac_mini_m2
     environment:
-      node: 22
+      node: 24
       xcode: latest
       cocoapods: default
       vars:
         VITE_API_URL: "https://api.tryliner.fun"
         VITE_COVERS_PROXY_URL: "https://covers.tryliner.fun"
     scripts:
-      - name: Install pnpm and project dependencies
+      - name: Ensure Node 24, install pnpm and dependencies
         script: |
+          if [ "$(node -v | cut -d'.' -f1 | tr -d 'v')" -lt 24 ]; then
+            nvm install 24 && nvm use 24
+          fi
+          node -v
           npm install -g pnpm@10
           pnpm install --frozen-lockfile || pnpm install
       - name: Build web bundle and sync Capacitor iOS
