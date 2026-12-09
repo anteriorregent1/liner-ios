@@ -1,19 +1,26 @@
 workflows:
-  ios-unsigned:
+  ios-unsigned-ipa:
     name: Build Unsigned iOS IPA
+    max_build_duration: 30
     instance_type: mac_mini_m2
     environment:
-      node: 24
+      node: 22
+      xcode: latest
+      cocoapods: default
+      vars:
+        VITE_API_URL: "https://api.tryliner.fun"
+        VITE_COVERS_PROXY_URL: "https://covers.tryliner.fun"
     scripts:
-      - name: Install pnpm and dependencies
+      - name: Enable pnpm and install dependencies
         script: |
-          npm install -g pnpm@10
-          pnpm install
-      - name: Build web frontend and sync Capacitor
+          corepack enable
+          corepack prepare pnpm@10 --activate
+          pnpm install --frozen-lockfile || pnpm install
+      - name: Build web bundle and sync Capacitor iOS
         script: |
           pnpm build
           npx cap sync ios
-      - name: Build Unsigned IPA
+      - name: Build unsigned iOS .app
         script: |
           if [ -d "ios/App/App.xcworkspace" ]; then
             TARGET_FLAG="-workspace ios/App/App.xcworkspace"
@@ -29,6 +36,8 @@ workflows:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
             build
+      - name: Package into unsigned IPA
+        script: |
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/App.app Payload/
           zip -r Liner-iOS.ipa Payload
