@@ -16,6 +16,9 @@ jobs:
           cache: 'pnpm'
       - run: pnpm install
       - run: pnpm build
+        env:
+          VITE_API_URL: https://api.tryliner.fun
+          VITE_COVERS_PROXY_URL: https://covers.tryliner.fun
       - run: npx cap sync ios
       - name: Build Unsigned Archive
         run: |
