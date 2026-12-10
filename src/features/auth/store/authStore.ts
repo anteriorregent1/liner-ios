@@ -286,6 +286,6 @@ export function authErrorMessage(error: unknown): string {
     return "This username is already taken. Please choose another.";
   if (error.code === "INVALID_USERNAME")
     return "Username must be 3-30 lowercase characters (a-z, 0-9, _).";
-  // unknown api errors stay generic, never surface raw bodies
-  return "Something went wrong. Please try again.";
+  const tag = error.code ? `${error.status}: ${error.code}` : String(error.status);
+  return `Something went wrong (${tag}). Please try again.`;
 }
